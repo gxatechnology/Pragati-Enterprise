@@ -67,6 +67,7 @@ export const NAV_SERVICES: NavServiceItem[] = [
 export const CLIENT_CONTACT = {
   phoneDisplay: "+91 99674 35555",
   phoneHref: "tel:+919967435555",
+  whatsappHref: "https://wa.me/919967435555",
   email: "pratik@pragatient.in",
   emailHref: "mailto:pratik@pragatient.in",
 };

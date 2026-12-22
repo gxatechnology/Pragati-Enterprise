@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     phoneHref: "tel:+919967435555",
     email: "pratik@pragatient.in",
     emailHref: "mailto:pratik@pragatient.in",
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "",
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "919967435555",
     address: {
       line1: "209, 2nd Floor, City Centre Mall",
       line2: "S.V. Road, Goregaon West",

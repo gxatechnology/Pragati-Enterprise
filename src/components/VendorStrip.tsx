@@ -79,6 +79,7 @@ function BrandGroup({
             alt={accessible ? `${brand.name} logo` : ""}
             width={brand.width}
             height={brand.height}
+            loading="eager"
             unoptimized
             className={`${brand.heightClass} w-auto object-contain select-none transition-transform duration-200 hover:scale-[1.04]`}
           />
@@ -97,14 +98,14 @@ export function VendorStrip() {
       className="border-y border-slate-200 bg-white py-7 sm:py-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div className="flex items-start sm:items-center justify-between gap-3 mb-5">
           <div>
             <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               Trusted <span className="text-[#39236C]">Hardware</span> &amp;{" "}
               <span className="text-[#244BD7]">Network</span> Vendors
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
-              All products are sourced from reliable global technology manufacturers
+              All products are sourced from reliable vendors
             </p>
           </div>
 
@@ -113,7 +114,7 @@ export function VendorStrip() {
             onClick={() => setPaused((prev) => !prev)}
             aria-pressed={paused}
             aria-label={paused ? "Resume vendor logo marquee" : "Pause vendor logo marquee"}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#244BD7] hover:text-[#244BD7] transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#244BD7] hover:text-[#244BD7] transition-colors cursor-pointer"
           >
             {paused ? (
               <>

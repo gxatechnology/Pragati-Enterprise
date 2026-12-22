@@ -15,15 +15,6 @@ function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 export function MobileStickyBar() {
-  const whatsappDigits =
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "";
-  const whatsappEnabled = whatsappDigits.length >= 10;
-  const whatsappHref = whatsappEnabled
-    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-        "Hello Pragati Enterprise, I would like to enquire about your services."
-      )}`
-    : undefined;
-
   return (
     <div
       role="region"
@@ -39,28 +30,15 @@ export function MobileStickyBar() {
           <span>Call Now</span>
         </a>
 
-        {whatsappEnabled && whatsappHref ? (
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#16A34A] px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#15803D] active:scale-[0.99]"
-          >
-            <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span>WhatsApp</span>
-          </a>
-        ) : (
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="WhatsApp enquiries will be enabled after owner number verification"
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2.5 text-sm font-semibold text-emerald-900 opacity-75 cursor-not-allowed"
-          >
-            <WhatsAppIcon className="h-4 w-4 shrink-0 text-emerald-700" />
-            <span>WhatsApp</span>
-          </button>
-        )}
+        <a
+          href={CLIENT_CONTACT.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#166534] active:scale-[0.99]"
+        >
+          <WhatsAppIcon className="h-4 w-4 shrink-0" />
+          <span>WhatsApp</span>
+        </a>
       </div>
     </div>
   );
