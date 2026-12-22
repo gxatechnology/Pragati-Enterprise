@@ -84,25 +84,25 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
       {/* Top enterprise contact bar */}
-      <div className="hidden md:block border-b border-slate-100 bg-slate-50 text-xs text-slate-600">
+      <div className="hidden md:block border-b border-slate-200/70 bg-[#F5F7FC] text-xs text-slate-600">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-2">
           <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-[#3D286B]" aria-hidden="true" />
+            <MapPin className="h-3.5 w-3.5 text-[#39236C]" aria-hidden="true" />
             <span>Goregaon West, Mumbai – 400062</span>
           </div>
           <div className="flex items-center gap-6">
             <a
               href={CLIENT_CONTACT.emailHref}
-              className="inline-flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#244BD7] transition-colors"
             >
-              <Mail className="h-3.5 w-3.5 text-[#3D286B]" aria-hidden="true" />
+              <Mail className="h-3.5 w-3.5 text-[#39236C]" aria-hidden="true" />
               <span>{CLIENT_CONTACT.email}</span>
             </a>
             <a
               href={CLIENT_CONTACT.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-800 hover:text-[#1D4ED8] transition-colors tabular-nums"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#111827] hover:text-[#244BD7] transition-colors tabular-nums"
             >
-              <Phone className="h-3.5 w-3.5 text-[#3D286B]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#39236C]" aria-hidden="true" />
               <span>{CLIENT_CONTACT.phoneDisplay}</span>
             </a>
           </div>
@@ -110,7 +110,7 @@ export function Header() {
       </div>
 
       {/* Main navigation bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-[72px]">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16 md:h-[72px]">
         <Link href="/" className="flex items-center shrink-0" aria-label="Pragati Enterprise Home">
           <Image
             src="/assets/logo/pragati-enterprise-logo.webp"
@@ -261,7 +261,7 @@ export function Header() {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/contact-us/#enquiry-form"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#3D286B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#28194A] transition-colors"
+            className="btn-brand-gradient inline-flex items-center gap-1.5 rounded-md px-4 py-2.5 text-sm font-semibold text-white"
           >
             Request a Quote
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

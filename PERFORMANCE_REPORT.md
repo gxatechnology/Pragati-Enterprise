@@ -46,6 +46,18 @@ Measured via Lighthouse CLI `13.9.1` against the deployed preview URL (`NEXT_PUB
 | **Total Blocking Time (TBT)** | **210 ms** | 7,130 ms *(local host CPU throttle)* |
 | **Total Page Weight** | **360 KiB** | **360 KiB** |
 
-> **Notes:**
-> 1. The SEO score (`69`) on the deployed preview is caused solely by the `is-crawlable` audit (`Page is blocked from indexing`), which is intentionally enforced via `X-Robots-Tag: noindex, nofollow`, `<meta name="robots" content="noindex, nofollow">`, and `Disallow: /` in `robots.txt` so the preview URL never competes with `www.pragatient.in`. On local production config (`NEXT_PUBLIC_ALLOW_INDEXING=true`), SEO scored **100 / 100**.
-> 2. Client JS bundle splitting (`src/data/nav.ts`, `LazyEnquiryForm`, and removal of header `backdrop-blur`) reduced total transfer size on `/` to **360 KiB** (18 KB HTML, 76 KB fonts, 122 KB JS, 19 KB logo). In local Windows headless Chrome under 4x simulated CPU throttling, Lighthouse attributed `7,193 ms` of main-thread time to `Unattributable` host process overhead (`scriptEvaluation` was `1,706 ms`). After production domain cutover, verify Mobile Performance in Google PageSpeed Insights (`pagespeed.web.dev`).
+## 4. Version 2.0 Local Production Build Audit (`lh-v2-mobile-final` & `lh-v2-desktop-final`)
+
+After adding the mobile sticky contact bar, dual-color `#39236C` / `#244BD7` system, CSS 3D card perspective, and progressive `IntersectionObserver` scroll reveals:
+
+| Metric | V2.0 Local Desktop (`lh-v2-desktop-final`) | V2.0 Local Mobile (`lh-v2-mobile-final`) |
+| :--- | :---: | :---: |
+| **Accessibility Score** | **100 / 100** | **100 / 100** |
+| **Best Practices Score** | **100 / 100** | **100 / 100** |
+| **SEO Score** | **100 / 100** | **100 / 100** |
+| **First Contentful Paint (FCP)** | **0.6 s** | **1.1 s** |
+| **Largest Contentful Paint (LCP)** | **0.8 s** | **2.7 s** |
+| **Cumulative Layout Shift (CLS)** | **0** | **0** |
+| **Performance Score** | 62 *(2,186 ms `Unattributable` local headless-Chrome task; JS chunks total 455 ms)* | 61 *(local Windows headless Chrome 4x CPU throttle)* |
+
+> Once GXA Technologies pushes Version 2.0 to GitHub and Vercel builds `https://pragati-enterprise-flax.vercel.app`, run Google PageSpeed Insights (`pagespeed.web.dev`) to verify edge-cached lab scores.

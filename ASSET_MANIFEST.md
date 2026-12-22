@@ -45,3 +45,18 @@ All 30 original visual assets from `https://www.pragatient.in/` were downloaded 
 | `.../2020/12/Testimonial-scaled.jpg` | `Testimonial-scaled.jpg` | `/assets/originals/Testimonial-scaled.jpg` | `/assets/testimonials/foresight-vision-care-letter.webp` | Home & Testimonials — Foresight Vision Care Letter | 2353x2560 (5,674,688 B) | 1200x1306 (221,482 B) | Resized + Optimized WebP + Original Retained |
 | `.../2020/12/Phone.png` | `Phone.png` | `/assets/originals/Phone.png` | `/assets/icons/contact-phone-icon.webp` | Contact Us Page — Phone Icon | 459x459 (9,923 B) | 459x459 (9,842 B) | Optimized WebP + Original Retained |
 | `.../2020/12/Address-1.png` | `Address-1.png` | `/assets/originals/Address-1.png` | `/assets/icons/contact-address-icon.webp` | Contact Us Page — Address Icon | 364x300 (13,730 B) | 364x300 (6,724 B) | Optimized WebP + Original Retained |
+
+---
+
+## Extracted Individual Vendor Brand Logos (`public/assets/brands/`)
+
+Extracted directly from the verified local asset `public/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` for the infinite brand logo marquee (`VendorStrip.tsx`):
+
+| Brand | Local Backup Source | Optimized Brand Asset Path | Dimensions & Size | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| CP PLUS | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/cp-plus.webp` | 107x33 (2,678 B) | Lossless WebP Extracted |
+| D-Link | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/d-link.webp` | 101x33 (4,128 B) | Lossless WebP Extracted |
+| EnGenius | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/engenius.webp` | 107x33 (3,296 B) | Lossless WebP Extracted |
+| eSSL | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/essl.webp` | 61x33 (2,742 B) | Lossless WebP Extracted |
+| Cisco | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/cisco.webp` | 63x38 (2,936 B) | Lossless WebP Extracted |
+| Alcatel-Lucent | `/assets/originals/screenshot-www.pragatient.in-2015-02-24-17-50-13.png` | `/assets/brands/alcatel-lucent.webp` | 121x33 (2,034 B) | Lossless WebP Extracted |

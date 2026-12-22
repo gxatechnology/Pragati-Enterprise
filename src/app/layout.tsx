@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { SITE_CONFIG } from "@/data/site";
 import { buildOrganizationJsonLd } from "@/lib/seo";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MobileStickyBar />
       </body>
     </html>
   );

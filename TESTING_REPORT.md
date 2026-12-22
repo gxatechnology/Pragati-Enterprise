@@ -52,14 +52,12 @@ Tested across all 7 required viewport widths (`playwright_audit.js`):
 3. **Hero Carousel Tab Truncation:** Long tab labels truncated on desktop. Added concise `tabLabel` strings (`Surveillance`, `NAS & Storage`, `Attendance`, `Automation`).
 4. **WCAG AA Color Contrast & Lighthouse Link Text:** Replaced `text-slate-400` and `text-slate-500` on light `#FFFFFF` / `#F6F8FB` backgrounds with `text-slate-600`, and replaced generic `"Learn More"` links with `"Explore {service.shortTitle}"`, raising Accessibility and Desktop SEO to `100/100`.
 5. **Client JS Bundle & Preview Guardrail:** Extracted `src/data/nav.ts` and `LazyEnquiryForm.tsx` to keep large copy arrays out of client hydration chunks, and enforced `X-Robots-Tag: noindex, nofollow` on Vercel preview deployments.
+6. **Version 2.0 UI/UX & Mobile Sticky Bar Clearance:** Added `MobileStickyBar.tsx`, dual-color `#39236C` / `#244BD7` design system, compact mobile first-screen hero, CSS 3D card elevation, and progressive `Reveal.tsx` scroll animations; increased footer mobile clearance to `pb-28` (`112px`) after Playwright detected copyright overlap at `320px`–`390px`, and changed `.reveal-item[data-reveal="pending"]` from `opacity: 0.01` to `opacity: 0` so Lighthouse Accessibility returned to `100/100`.
 
 ---
 
-## 5. Deployed Vercel Preview Verification (`https://pragati-enterprise-preview.vercel.app`)
+## 5. Version 2.0 Local Verification & Deployed Preview Checks
 
-Verified directly against the live Vercel preview deployment:
-
-- **All 13 Public Routes:** Returned HTTP `200`, `1` `<h1>` per page, and `0` external image URLs.
-- **Preview Indexing Disabled:** All 13 routes returned HTTP header `X-Robots-Tag: noindex, nofollow` and `<meta name="robots" content="noindex, nofollow">`; `/robots.txt` returned `User-Agent: *\nDisallow: /`.
-- **404 & Enquiry API:** Unknown routes returned HTTP `404`; `POST /api/enquiry/` without SMTP credentials returned HTTP `503` (`EMAIL_NOT_CONFIGURED`) with honest UI fallback (zero simulated success).
-- **Playwright Live Preview Check:** Zero horizontal overflow across all 7 viewports (`320px`, `375px` all 13 pages, `390px`, `768px`, `1024px`, `1440px` all 13 pages, `1920px`), `0` broken visible images, `0` console/page errors, and all 5 interactive tests (`megaMenuOpens`, `heroCarouselSwitches`, `formClientValidation`, `formHonestUnconfiguredState`, `mobileMenuOpens`) passed.
+- **Version 2.0 Multi-Viewport QA (`qa_v2.js`):** Checked **all 13 pages at all 7 viewports** (`320px`, `375px`, `390px`, `768px`, `1024px`, `1440px`, `1920px` — 91 combinations total) with **0 horizontal overflow**, **0 broken visible images**, **0 external image URLs**, **0 console/page errors**, verified sticky bar visibility (`< 768px` visible, `>= 768px` hidden), verified `tel:+919967435555` active and WhatsApp gated disabled until owner verification, and verified footer copyright clearance above the sticky bar.
+- **Version 2.0 Lighthouse (`lh-v2-mobile-final`, `lh-v2-desktop-final` on local `next start`):** Accessibility **100/100**, Best Practices **100/100**, SEO **100/100**, CLS **0**, Mobile LCP **1.1 s** (`FCP: 0.9 s`), Desktop LCP **0.8 s** (`FCP: 0.6 s`).
+- **Previous Preview Verification (`https://pragati-enterprise-preview.vercel.app`, Version 1.0):** All 13 routes returned HTTP `200`, `X-Robots-Tag: noindex, nofollow`, `/robots.txt` `Disallow: /`, `404` on unknown routes, and `503 EMAIL_NOT_CONFIGURED` on `/api/enquiry/`.

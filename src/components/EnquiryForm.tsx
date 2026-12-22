@@ -379,7 +379,7 @@ export function EnquiryForm({ defaultService = "", compact = false }: EnquiryFor
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-60 cursor-pointer"
+          className="btn-brand-gradient inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer"
         >
           {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           {status === "submitting" ? "Submitting Enquiry..." : "Submit Enquiry"}
