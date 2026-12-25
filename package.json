@@ -2,7 +2,7 @@
   "name": "pragati-enterprise-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Enterprise website modernization for Pragati Enterprise, built by GXA Technologies.",
+  "description": "Electrical hardware and fitting products website for Pragati Enterprises (Kanpur), built by GXA Technologies.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

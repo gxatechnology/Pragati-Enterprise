@@ -3,27 +3,30 @@ node_modules/
 .pnp
 .pnp.*
 
-# Next.js
+# Next.js & TypeScript build cache
 .next/
 out/
 build/
 next-env.d.ts
+tsconfig.tsbuildinfo
 
-# Environment files
-.env
-.env*.local
-.vercel
-
-# Debug & OS
-npm-debug.log*
-.DS_Store
-Thumbs.db
-
-.vercel
-
-node_modules/
-.next/
+# Environment & credentials (only sanitized .env.example is tracked)
 .env
 .env.*
 !.env.example
+
+# Vercel local state
 .vercel/
+
+# Internal audit reports, quarantined assets & temporary scripts (kept local only)
+assets-review/
+*_REPORT.md
+COMPANY_IDENTITY_VERIFICATION.md
+*.py
+*.tmp
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

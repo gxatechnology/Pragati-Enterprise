@@ -1,42 +1,37 @@
 import Link from "next/link";
-import { ArrowLeft, Phone } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
+import { ArrowLeft, ArrowRight, Boxes } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="py-24 bg-[#F5F7FC] tech-surface-bg">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-          404 — Page Not Found
+    <section className="bg-[#F4F6F9] py-20 sm:py-28">
+      <div className="mx-auto max-w-2xl px-4 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#10233F] text-[#E5B85C]">
+          <Boxes className="h-7 w-7" />
+        </div>
+        <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-[#1456D8]">
+          Error 404
         </p>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-bold text-[#111827]">
-          The page you requested <span className="text-brand-gradient">could not be found</span>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#10233F]">
+          Page Not Found
         </h1>
-        <p className="mt-4 text-slate-600 leading-relaxed">
-          The URL may have moved or is no longer available. Explore our technology solutions or
-          contact Pragati Enterprise directly for assistance.
+        <p className="mt-3 text-base text-slate-600">
+          The page or product link you requested is unavailable. Browse our electrical hardware catalogue or return to the Pragati Enterprises homepage.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="btn-brand-gradient inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#10233F] px-5 py-3 text-sm font-bold text-white hover:bg-[#172E52]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Return to Homepage
+            <ArrowLeft className="h-4 w-4" />
+            Back to Home
           </Link>
           <Link
-            href="/services/"
-            className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
+            href="/products/"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1456D8] px-5 py-3 text-sm font-bold text-white hover:bg-[#0F46B5]"
           >
-            View All Services
+            Browse Products
+            <ArrowRight className="h-4 w-4" />
           </Link>
-          <a
-            href={SITE_CONFIG.contact.phoneHref}
-            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-colors tabular-nums"
-          >
-            <Phone className="h-4 w-4 text-[#3D286B]" aria-hidden="true" />
-            {SITE_CONFIG.contact.phoneDisplay}
-          </a>
         </div>
       </div>
     </section>

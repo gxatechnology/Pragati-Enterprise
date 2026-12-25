@@ -1,72 +1,36 @@
-# Pragati Enterprise — Complete Website Modernization
+# Pragati Enterprises — Electrical Hardware & Fitting Products Website (V3.1)
 
-**Developed by:** GXA Technologies  
-**Client:** Pragati Enterprise ([https://www.pragatient.in/](https://www.pragatient.in/))  
-**Tech Stack:** Next.js 16.5.3 (App Router), React 19, TypeScript 5.8, Tailwind CSS 4, Lucide Icons, Nodemailer  
+Modern Next.js (App Router, TypeScript, Tailwind CSS) catalogue website for **Pragati Enterprises**, located in Ispat Nagar, Saraimita, Kanpur, Uttar Pradesh. Built locally by **GXA Technologies** on branch `v3.1-electrical-catalogue` (V2.0 is preserved separately on `archive/v2-it-services` and `main`).
 
----
+## Verified Business Identity
+- **Business Name:** Pragati Enterprises
+- **Contact Person:** Siddhartha Jain
+- **Phone / WhatsApp:** `+91 80906 88880` (`https://wa.me/918090688880`)
+- **Email:** `siddharthajain606@gmail.com`
+- **Address:** New Popular Dharm Kanta, I-13, Ispat Nagar, Saraimita, Kanpur, Uttar Pradesh – 208020, India
 
-## Project Overview
+## Routes
+- `/` — Homepage (Hero showcase, marquee, 8 categories, featured electrical & packaging products, videos, enquiry section)
+- `/products/` — Searchable & category-filterable catalogue (`22` products across `8` categories, including Industrial Packaging Products)
+- `/products/[slug]/` — Interactive multi-angle gallery, muted product demo videos, specs, related items, WhatsApp & bulk enquiry CTAs
+- `/gallery/` — Original muted client inspection videos (`6`) and category photo showcase
+- `/about-us/` — Business profile & verified Kanpur supply overview
+- `/contact-us/` — Kanpur contact details, phone/WhatsApp/email/Google Maps CTAs, and bulk enquiry form
+- `/api/enquiry/` — Server-validated enquiry endpoint (returns honest `503 EMAIL_NOT_CONFIGURED` until SMTP/webhook credentials are set in `.env`)
 
-This repository contains the complete, modern, WordPress-independent web application replacing the legacy WordPress/Enfold site at `https://www.pragatient.in/`. All 12 original public pages plus a new `/services/` overview page, all 30 local visual assets (optimized to WebP with original backups retained), enterprise SEO metadata, JSON-LD structured data, XML sitemap, and a validated server-side enquiry workflow (`/api/enquiry/`) are included.
+## Local Commands
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+```
 
----
-
-## Local Development
-
-### Prerequisites
-- Node.js 20+ (verified on Node.js `v24.18.0`)
-- npm 10+ (verified on npm `11.16.0`)
-
-### Setup
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Configure environment variables:
-   Copy `.env.example` to `.env.local` and set the required values:
-   ```bash
-   cp .env.example .env.local
-   ```
-   - Set `NEXT_PUBLIC_SITE_URL` (`https://www.pragatient.in` in production, or your preview URL in staging).
-   - Set `NEXT_PUBLIC_ALLOW_INDEXING=false` for preview/staging deployments and `true` only for the approved production domain.
-   - Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `ENQUIRY_FROM_EMAIL`, `ENQUIRY_TO_EMAIL` (or `ENQUIRY_WEBHOOK_URL`) to enable automated enquiry email dispatch.
-   - Optionally set `NEXT_PUBLIC_WHATSAPP_NUMBER` once the business owner confirms WhatsApp activation on `+91 99674 35555`.
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Validate & build for production:
-   ```bash
-   npm run lint
-   npm run typecheck
-   npm run build
-   npm run start
-   ```
-
----
-
-## Project Structure
-
-- `src/app/` — App Router pages (13 public routes + `sitemap.ts`, `robots.ts`, `not-found.tsx`, and `api/enquiry/route.ts`)
-- `src/components/` — Reusable UI components (`Header`, `Footer`, `HeroCarousel`, `EnquiryForm`, `ServicePageTemplate`, `VendorStrip`, `Breadcrumbs`)
-- `src/data/` — Structured business and service content (`site.ts`, `services.ts`)
-- `src/lib/` — Metadata and JSON-LD builders (`seo.ts`)
-- `public/assets/` — Locally stored optimized WebP assets organized by category (`logo/`, `banners/`, `services/`, `products/`, `testimonials/`, `company/`, `icons/`) plus original backups in `public/assets/originals/`
-
----
-
-## Documentation Suite
-
-- [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md) — Architecture, design system, and technology choices
-- [CONTENT_MIGRATION_REPORT.md](./CONTENT_MIGRATION_REPORT.md) — Page-by-page comparison between legacy WordPress and the modernized Next.js site
-- [ASSET_MANIFEST.md](./ASSET_MANIFEST.md) — Complete inventory of all 30 downloaded and WebP-optimized local assets
-- [SEO_IMPLEMENTATION_REPORT.md](./SEO_IMPLEMENTATION_REPORT.md) — Resolution of legacy SEO audit findings and indexing controls
-- [LINK_AUDIT_REPORT.md](./LINK_AUDIT_REPORT.md) — Internal link, route, redirect, and 404 verification
-- [PERFORMANCE_REPORT.md](./PERFORMANCE_REPORT.md) — Measured Lighthouse and Core Web Vitals metrics
-- [TESTING_REPORT.md](./TESTING_REPORT.md) — Automated HTTP, TypeScript, ESLint, Playwright multi-viewport, and form API testing results
-- [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) — Preview/staging and production cutover checklist
+## Audit & Migration Reports
+- [V3_3_AUDIT_AND_BRANDING_REPORT.md](./V3_3_AUDIT_AND_BRANDING_REPORT.md)
+- [PRODUCT_MAPPING_REPORT.md](./PRODUCT_MAPPING_REPORT.md)
+- [IMAGE_MIGRATION_REPORT.md](./IMAGE_MIGRATION_REPORT.md)
+- [PRODUCT_CATALOGUE_REPORT.md](./PRODUCT_CATALOGUE_REPORT.md)
+- [BUSINESS_DATA_CORRECTION_REPORT.md](./BUSINESS_DATA_CORRECTION_REPORT.md)
+- [V3_TESTING_REPORT.md](./V3_TESTING_REPORT.md)

@@ -10,11 +10,19 @@ const EnquiryFormInner = dynamic(
 );
 
 export function LazyEnquiryForm({
-  defaultService = "",
+  defaultCategory = "",
+  defaultProduct = "",
   compact = false,
 }: {
-  defaultService?: string;
+  defaultCategory?: string;
+  defaultProduct?: string;
   compact?: boolean;
 }) {
-  return <EnquiryFormInner defaultService={defaultService} compact={compact} />;
+  return (
+    <EnquiryFormInner
+      defaultCategory={defaultCategory}
+      defaultProduct={defaultProduct}
+      compact={compact}
+    />
+  );
 }

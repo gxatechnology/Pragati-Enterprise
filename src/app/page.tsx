@@ -1,445 +1,433 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
+  Boxes,
   CheckCircle2,
   Mail,
   MapPin,
   MessageCircle,
+  PackageCheck,
   Phone,
-  Quote,
   ShieldCheck,
+  Truck,
 } from "lucide-react";
-import { HeroCarousel } from "@/components/HeroCarousel";
+import { HeroShowcase } from "@/components/HeroShowcase";
 import { LazyEnquiryForm } from "@/components/LazyEnquiryForm";
+import { ProductCard } from "@/components/ProductCard";
+import { ProductCategoryMarquee } from "@/components/ProductCategoryMarquee";
+import { ProductVideoSection } from "@/components/ProductVideoSection";
 import { Reveal } from "@/components/Reveal";
-import { VendorStrip } from "@/components/VendorStrip";
-import { SERVICES } from "@/data/services";
-import {
-  INDUSTRY_APPLICATIONS,
-  SITE_CONFIG,
-  WHY_CHOOSE_POINTS,
-} from "@/data/site";
+import { CATEGORIES } from "@/data/categories";
+import { CLIENT_CONTACT } from "@/data/nav";
+import { PRODUCTS, PRODUCT_VIDEOS } from "@/data/products";
+import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = buildPageMetadata({
-  title: "Pragati Enterprise | CCTV Surveillance, Enterprise Wi-Fi, NAS, EPABX & Automation",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Pragati Enterprises | Electrical Hardware Manufacturer & Supplier — Kanpur",
   description:
-    "Pragati Enterprise delivers wired & wireless CCTV surveillance, controller-based Wi-Fi setups, NAS storage, biometric time attendance, EPABX intercoms, POS & inventory software, home automation, and office peripherals in Mumbai.",
+    "Pragati Enterprises in Kanpur manufactures and supplies ceiling fan boxes, metal concealed Cunsheild boxes, GI/MS modular switch boxes, junction boxes, PVC fittings, conduit bends, wrapping film rolls, and BOPP packing tapes.",
   path: "/",
-  ogImage: "/assets/banners/surveillance-systems-banner.webp",
 });
 
 export default function HomePage() {
-  const whatsappHref = SITE_CONFIG.contact.whatsappNumber
-    ? `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(
-        "Hello Pragati Enterprise, I would like to request a quote."
-      )}`
-    : null;
+  const featuredProducts = PRODUCTS.filter(
+    (p) => p.featured && p.categorySlug !== "industrial-packaging"
+  ).slice(0, 8);
+  const packagingProducts = PRODUCTS.filter(
+    (p) => p.categorySlug === "industrial-packaging"
+  );
+  const highlightedVideos = PRODUCT_VIDEOS.slice(0, 3);
+
+  const categoryCounts: Record<string, number> = {};
+  for (const prod of PRODUCTS) {
+    categoryCounts[prod.categorySlug] =
+      (categoryCounts[prod.categorySlug] || 0) + 1;
+  }
 
   return (
     <>
-      {/* Hero Section — Compact Mobile First-Screen + Layered Tech Surface */}
-      <section className="relative border-b border-slate-200 bg-white tech-surface-bg py-7 sm:py-12 lg:py-20 overflow-hidden">
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-[#F4F6F9] via-white to-white pt-8 pb-12 sm:pt-12 sm:pb-16">
         <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage:
+              "radial-gradient(#CBD5E1 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute inset-0 opacity-[0.04]"
-        >
-          <Image
-            src="/assets/company/tech-network-backdrop.webp"
-            alt=""
-            fill
-            loading="lazy"
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
+        />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-[#F5F7FC] px-3 py-1 text-xs font-semibold text-[#39236C]">
-                <span className="h-2 w-2 rounded-full bg-[#C83228]" aria-hidden="true" />
-                <span>Applied Technology Solutions • Mumbai</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C79532]/40 bg-[#C79532]/10 px-3.5 py-1 text-xs font-bold text-[#10233F]">
+                <MapPin className="h-3.5 w-3.5 text-[#C79532]" aria-hidden="true" />
+                Ispat Nagar, Saraimita, Kanpur — Uttar Pradesh
               </div>
 
-              <h1 className="text-[1.72rem] leading-[1.18] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.13] font-bold text-[#111827]">
-                Enterprise{" "}
-                <span className="text-brand-gradient">Surveillance, Networking</span> &amp; Smart
-                Automation Infrastructure
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.12] tracking-tight text-[#10233F]">
+                Electrical Fittings for{" "}
+                <span className="text-[#1456D8]">Every Connection.</span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Pragati Enterprise equips businesses and homes with wired and wireless CCTV,
-                controller-based Wi-Fi, NAS storage, biometric access, EPABX voice systems, POS
-                inventory control, and Z-Wave automation.
+              <p className="text-base sm:text-lg leading-relaxed text-slate-700 max-w-xl">
+                <strong className="text-[#10233F]">Pragati Enterprises</strong> is a Kanpur-based manufacturer, trader, and supplier of ceiling fan boxes, metal &amp; PVC concealed boxes, modular electrical boxes, junction boxes, conduit fittings, wrapping film rolls, and BOPP packing tapes.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-0.5">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/services/"
-                  className="btn-brand-gradient inline-flex items-center gap-2 rounded-md px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-white"
+                  href="/products/"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10233F] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#172E52] transition-colors"
                 >
-                  Explore Services
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Explore Products
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  href="/contact-us/#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-[#111827] hover:border-[#244BD7] hover:text-[#244BD7] transition-colors"
+
+                <a
+                  href="#bulk-enquiry"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1456D8] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0F46B5] transition-colors"
                 >
-                  Request a Quote
-                </Link>
+                  Request Bulk Quote
+                </a>
+
+                <a
+                  href={CLIENT_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#15803D] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp Us
+                </a>
               </div>
 
-              <div className="pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#39236C]" aria-hidden="true" />
-                  Wired &amp; IP Surveillance
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#244BD7]" aria-hidden="true" />
-                  Controller-Based Wi-Fi &amp; NAS
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#39236C]" aria-hidden="true" />
-                  24 x 7 Applied Technology
-                </span>
+              <div className="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-200/80 text-xs">
+                <div>
+                  <p className="font-extrabold text-base text-[#10233F]">
+                    {CATEGORIES.length} Categories
+                  </p>
+                  <p className="text-slate-600">Electrical &amp; Packaging Supply</p>
+                </div>
+                <div>
+                  <p className="font-extrabold text-base text-[#10233F]">
+                    {PRODUCTS.length} Products
+                  </p>
+                  <p className="text-slate-600">Multi-Finish &amp; Bulk Supply</p>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <p className="font-extrabold text-base text-[#10233F]">
+                    Direct Dispatch
+                  </p>
+                  <p className="text-slate-600">{CLIENT_CONTACT.phoneDisplay}</p>
+                </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <HeroCarousel />
+              <HeroShowcase />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Reliable Vendors Strip */}
-      <VendorStrip />
+      {/* 2. Scrolling Product Category Marquee */}
+      <ProductCategoryMarquee />
 
-      {/* Technology Solutions Grid (All 8 Core Services with 3D Elevation & Stagger) */}
-      <section className="bg-[#F5F7FC] py-14 lg:py-20">
+      {/* 3. Product Categories Overview (All 8 Categories) */}
+      <section className="bg-white py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-                Core Capabilities
-              </p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#111827]">
-                Integrated <span className="text-brand-gradient">Technology Solutions</span>
-              </h2>
-              <p className="mt-2 text-slate-600">
-                Purpose-built hardware and software systems designed for straightforward deployment
-                and effortless daily operation.
-              </p>
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#1456D8]">
+                  Product Categories
+                </p>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#10233F]">
+                  Complete Range of Electrical Fitting Supplies
+                </h2>
+              </div>
+              <Link
+                href="/products/"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D8] hover:text-[#10233F]"
+              >
+                Open Full Filterable Catalogue
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/services/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#244BD7] hover:underline shrink-0"
-            >
-              View All Services Overview
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+          </Reveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {CATEGORIES.map((category) => {
+              const count = categoryCounts[category.slug] || 0;
+              return (
+                <Link
+                  key={category.id}
+                  href={`/products/?category=${category.slug}`}
+                  className="group card-3d flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <div className="relative h-44 w-full border-b border-slate-100 bg-[#F8FAFC] p-4 flex items-center justify-center">
+                    {category.featuredImage ? (
+                      <Image
+                        src={category.featuredImage}
+                        alt={category.featuredImageAlt || category.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="text-center px-3">
+                        <PackageCheck className="mx-auto h-8 w-8 text-[#C79532]" />
+                        <p className="mt-2 text-xs font-bold text-[#10233F]">
+                          Packaging Supply
+                        </p>
+                        <p className="text-[11px] text-slate-500">
+                          Photo Pending
+                        </p>
+                      </div>
+                    )}
+                    <span className="absolute top-3 right-3 rounded-md bg-[#10233F] px-2 py-0.5 text-[10px] font-bold text-white">
+                      {count} {count === 1 ? "Item" : "Items"}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <h3 className="text-base font-bold text-[#10233F] group-hover:text-[#1456D8] transition-colors">
+                      {category.name}
+                    </h3>
+                    <p className="mt-1.5 flex-1 text-xs sm:text-sm leading-relaxed text-slate-600 line-clamp-2">
+                      {category.description}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1456D8]">
+                      Browse Category
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+        </div>
+      </section>
+
+      {/* 4. Featured Products Grid */}
+      <section className="border-t border-slate-200 bg-[#F4F6F9] py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#1456D8]">
+                  Popular Stock Items
+                </p>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#10233F]">
+                  Featured Electrical Hardware Products
+                </h2>
+              </div>
+              <Link
+                href="/products/"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#10233F] px-4 py-2 text-xs font-bold text-white hover:bg-[#172E52] transition-colors self-start sm:self-auto"
+              >
+                View All {PRODUCTS.length} Products
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICES.map((service, idx) => (
-              <Reveal key={service.slug} delayMs={Math.min(idx * 55, 280)} className="h-full">
-                <article className="card-3d group flex h-full flex-col rounded-xl border border-slate-200/90 bg-white overflow-hidden hover:border-[#244BD7]/60">
-                  <Link
-                    href={service.href}
-                    aria-label={`View ${service.title}`}
-                    className="relative h-44 w-full border-b border-slate-100 bg-gradient-to-b from-[#F5F7FC] to-white p-4 flex items-center justify-center overflow-hidden"
-                  >
-                    <Image
-                      src={service.cardImage}
-                      alt={service.cardImageAlt}
-                      width={260}
-                      height={180}
-                      className="max-h-36 w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1"
-                    />
-                  </Link>
-                  <div className="p-5 flex-1 flex flex-col">
-                    <span className="inline-block self-start rounded bg-[#F5F7FC] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#39236C]">
-                      {service.category}
-                    </span>
-                    <h3 className="mt-2.5 text-base font-bold text-[#111827] group-hover:text-[#244BD7] transition-colors">
-                      <Link href={service.href}>{service.title}</Link>
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
-                      {service.shortSummary}
-                    </p>
-                    <Link
-                      href={service.href}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#244BD7] hover:underline"
-                    >
-                      <span>Explore {service.shortTitle}</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </article>
-              </Reveal>
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>
       </section>
 
-      <div className="section-divider" aria-hidden="true" />
-
-      {/* Company Overview & Why Choose Pragati Enterprise */}
-      <section className="bg-white py-14 lg:py-20">
+      {/* 4B. Industrial Packaging Products Spotlight (3 Product Cards) */}
+      <section className="border-t border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <Reveal className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-                Company Overview
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#111827]">
-                Rooted in Integrity.{" "}
-                <span className="text-brand-gradient">Engineered for Modern Vigilance.</span>
-              </h2>
-              <p className="text-slate-600 leading-relaxed">
-                Pragati Enterprise is an applied technology business combining traditional values of
-                dependable growth with modern safety, surveillance, cloud-enabled storage, and
-                productivity tools—empowering both corporate teams and individual households.
-              </p>
-              <div className="rounded-xl border border-slate-200 bg-[#F5F7FC] p-5 space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-                  Our Vision
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#C79532]">
+                  Industrial Packaging Products
                 </p>
-                <ul className="space-y-2">
-                  {SITE_CONFIG.vision.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-[#111827]">
-                      <CheckCircle2
-                        className="h-4 w-4 shrink-0 text-[#244BD7] mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#10233F]">
+                  Wrapping Film Rolls &amp; Commercial Packing Tapes
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
+                  Catalogue previews for transparent wrapping film rolls, brown packing tape packs, and transparent packing tape. Roll specs, width, length, and core branding are confirmed on direct enquiry.
+                </p>
               </div>
               <Link
-                href="/about-us/"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#244BD7] hover:underline"
+                href="/products/?category=industrial-packaging"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#1456D8] px-4 py-2 text-xs font-bold text-[#1456D8] hover:bg-[#1456D8] hover:text-white transition-colors self-start sm:self-auto"
               >
-                Read About Us &amp; Leadership
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Explore Packaging Category
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            </Reveal>
+            </div>
+          </Reveal>
 
-            <div className="lg:col-span-7">
-              <h3 className="text-lg font-bold text-[#111827] mb-5">
-                Why Choose <span className="text-[#39236C]">Pragati Enterprise</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {WHY_CHOOSE_POINTS.map((point, idx) => (
-                  <Reveal key={point.title} delayMs={idx * 65} className="h-full">
-                    <div className="card-3d h-full rounded-xl border border-slate-200 bg-white p-6">
-                      <div className="mb-3 h-1 w-10 rounded-full bg-gradient-to-r from-[#39236C] to-[#244BD7]" aria-hidden="true" />
-                      <h4 className="text-base font-bold text-[#111827]">{point.title}</h4>
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                        {point.description}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {packagingProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Original Product Demo Videos */}
+      <section className="border-t border-slate-200 bg-[#F4F6F9] py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#1456D8]">
+                  Product Video Demonstrations
+                </p>
+                <h2 className="mt-1.5 text-2xl sm:text-3xl font-extrabold text-[#10233F]">
+                  Inspect Real Hardware Finishes Before Ordering
+                </h2>
               </div>
+              <Link
+                href="/gallery/"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D8] hover:text-[#10233F]"
+              >
+                View All {PRODUCT_VIDEOS.length} Videos &amp; Photos
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <ProductVideoSection videos={highlightedVideos} compact />
+        </div>
+      </section>
+
+      {/* 6. Why Order From Pragati Enterprises (Strictly Verified Facts) */}
+      <section className="border-t border-slate-200 bg-[#10233F] py-14 sm:py-18 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#E5B85C]">
+              Why Pragati Enterprises
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-white">
+              Reliable Kanpur Supply for Electrical Shops, Builders &amp; Contractors
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="rounded-xl border border-slate-700/80 bg-[#172E52] p-5">
+              <Boxes className="h-6 w-6 text-[#E5B85C]" aria-hidden="true" />
+              <h3 className="mt-3 text-base font-bold text-white">
+                Quality-Focused Manufacturing
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                Diverse range covering ceiling fan boxes, concealed Cunsheild boxes, GI/MS modular boxes, PVC fittings, conduit elbows, and packing supplies.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-700/80 bg-[#172E52] p-5">
+              <ShieldCheck className="h-6 w-6 text-[#E5B85C]" aria-hidden="true" />
+              <h3 className="mt-3 text-base font-bold text-white">
+                Bulk Order Capabilities
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                Trade-ready stock across golden zinc-finish, silver GI, black powder-coated metal, and molded PVC enclosures with competitive quotations.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-700/80 bg-[#172E52] p-5">
+              <Truck className="h-6 w-6 text-[#E5B85C]" aria-hidden="true" />
+              <h3 className="mt-3 text-base font-bold text-white">
+                Efficient Distribution &amp; Delivery
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                Operating from {SITE_CONFIG.contact.address.line1}, {SITE_CONFIG.contact.address.line2}, {SITE_CONFIG.contact.address.city} with flexible payment options and timely dispatch.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-700/80 bg-[#172E52] p-5">
+              <CheckCircle2 className="h-6 w-6 text-[#E5B85C]" aria-hidden="true" />
+              <h3 className="mt-3 text-base font-bold text-white">
+                Customer-Oriented Service
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                Direct leadership and single-point coordination with Mr. {SITE_CONFIG.contact.contactPerson} on {SITE_CONFIG.contact.phoneDisplay} via Phone or WhatsApp.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="section-divider" aria-hidden="true" />
-
-      {/* Industry Applications */}
-      <section className="bg-[#F5F7FC] py-14 lg:py-20">
+      {/* 7. Bulk Order Enquiry & Contact Section */}
+      <section
+        id="bulk-enquiry"
+        className="border-t border-slate-200 bg-[#F4F6F9] py-14 sm:py-18"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-              Deployment Sectors
-            </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#111827]">
-              Industry <span className="text-brand-gradient">Applications</span>
-            </h2>
-            <p className="mt-2 text-slate-600">
-              How our surveillance, networking, access control, POS, and automation systems fit
-              diverse operational environments.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {INDUSTRY_APPLICATIONS.map((app, idx) => (
-              <Reveal key={app.sector} delayMs={Math.min(idx * 60, 240)} className="h-full">
-                <div className="card-3d h-full rounded-xl border border-slate-200 bg-white p-6 flex flex-col">
-                  <div className="flex items-center gap-2.5 text-[#39236C] mb-3">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F7FC] text-[#244BD7]">
-                      <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </span>
-                    <h3 className="text-base font-bold text-[#111827]">{app.sector}</h3>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed flex-1">{app.summary}</p>
-                  <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                    {app.relevantServices.map((rel) => (
-                      <Link
-                        key={rel.href}
-                        href={rel.href}
-                        className="rounded-md border border-slate-200 bg-[#F5F7FC] px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[#244BD7] hover:text-[#244BD7] transition-colors"
-                      >
-                        {rel.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Verified Customer Testimonial */}
-      <section className="border-t border-slate-200 bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <Reveal className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-                Customer Endorsement
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#1456D8]">
+                Direct Trade Enquiry
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#111827]">
-                Verified <span className="text-brand-gradient">Client Feedback</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#10233F]">
+                Request Latest Prices &amp; Bulk Order Availability
               </h2>
-              <blockquote className="rounded-xl border border-slate-200 bg-[#F5F7FC] p-6 sm:p-8 shadow-xs">
-                <Quote className="h-7 w-7 text-[#39236C]/50 mb-3" aria-hidden="true" />
-                <p className="text-base sm:text-lg text-[#111827] leading-relaxed">
-                  &ldquo;{SITE_CONFIG.testimonial.quote}&rdquo;
-                </p>
-                <footer className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <div>
-                    <p className="font-bold text-[#111827]">
-                      {SITE_CONFIG.testimonial.organization}
-                    </p>
-                    <p className="text-xs text-slate-600">
-                      {SITE_CONFIG.testimonial.signatory} • Dated {SITE_CONFIG.testimonial.date}
-                    </p>
-                  </div>
-                  <Link
-                    href="/testimonials/"
-                    className="text-xs font-semibold text-[#244BD7] hover:underline inline-flex items-center gap-1"
-                  >
-                    View Original Letter
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </footer>
-              </blockquote>
-            </Reveal>
-
-            <Reveal delayMs={100} className="lg:col-span-5">
-              <Link
-                href="/testimonials/"
-                aria-label="View original client testimonial letter"
-                className="card-3d block rounded-xl border border-slate-200 bg-[#F5F7FC] p-3 hover:border-[#244BD7]"
-              >
-                <Image
-                  src={SITE_CONFIG.testimonial.image}
-                  alt={SITE_CONFIG.testimonial.imageAlt}
-                  width={500}
-                  height={544}
-                  className="mx-auto max-h-80 w-auto rounded object-contain"
-                />
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact & Enquiry Section */}
-      <section className="border-t border-slate-200 bg-[#F5F7FC] py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <Reveal className="lg:col-span-5 space-y-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#39236C]">
-                  Get in Touch
-                </p>
-                <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#111827]">
-                  Discuss Your <span className="text-brand-gradient">Requirement</span>
-                </h2>
-                <p className="mt-2 text-slate-600 leading-relaxed">
-                  Reach out for site surveys, multi-camera CCTV layouts, enterprise Wi-Fi sizing,
-                  or turnkey office hardware quotations in Mumbai.
-                </p>
-              </div>
-
-              <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 shrink-0 text-[#39236C] mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Phone
-                    </p>
-                    <a
-                      href={SITE_CONFIG.contact.phoneHref}
-                      className="text-base font-bold text-[#111827] hover:text-[#244BD7] tabular-nums"
-                    >
-                      {SITE_CONFIG.contact.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 shrink-0 text-[#244BD7] mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Email
-                    </p>
-                    <a
-                      href={SITE_CONFIG.contact.emailHref}
-                      className="text-base font-medium text-[#111827] hover:text-[#244BD7]"
-                    >
-                      {SITE_CONFIG.contact.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 shrink-0 text-[#39236C] mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                      Office Address
-                    </p>
-                    <address className="not-italic text-sm text-slate-700 leading-relaxed mt-0.5">
-                      {SITE_CONFIG.contact.address.full}
-                    </address>
-                  </div>
-                </div>
-
-                {whatsappHref && (
-                  <div className="pt-2">
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-md border border-emerald-600 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-100"
-                    >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      WhatsApp Enquiry
-                    </a>
-                  </div>
-                )}
-              </div>
-            </Reveal>
-
-            <Reveal delayMs={80} className="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-              <h3 className="text-xl font-bold text-[#111827] mb-1">Request a Quote</h3>
-              <p className="text-sm text-slate-600 mb-6">
-                Complete the form below and our team will review your requirement.
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+                Planning an order for residential slab work, commercial wiring, or retail hardware restocking? Send your quantity list below or message us directly on WhatsApp.
               </p>
-              <LazyEnquiryForm compact />
-            </Reveal>
+
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <Phone className="h-4 w-4 text-[#1456D8] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Phone &amp; WhatsApp ({SITE_CONFIG.contact.contactPerson})
+                    </p>
+                    <a
+                      href={CLIENT_CONTACT.phoneHref}
+                      className="font-bold text-[#10233F] hover:text-[#1456D8]"
+                    >
+                      {CLIENT_CONTACT.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Mail className="h-4 w-4 text-[#1456D8] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Email Address
+                    </p>
+                    <a
+                      href={CLIENT_CONTACT.emailHref}
+                      className="font-bold text-[#10233F] hover:text-[#1456D8] break-all"
+                    >
+                      {CLIENT_CONTACT.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-4 w-4 text-[#C79532] shrink-0 mt-1" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      Kanpur Business Address
+                    </p>
+                    <p className="text-slate-700 leading-relaxed">
+                      {SITE_CONFIG.contact.address.full}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+                <LazyEnquiryForm />
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,13 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { SITE_CONFIG } from "@/data/site";
 
 interface EnquiryPayload {
   fullName?: string;
-  companyName?: string;
-  phone?: string;
+  businessName?: string;
+  mobile?: string;
   email?: string;
-  service?: string;
-  subject?: string;
+  productCategory?: string;
+  selectedProduct?: string;
+  quantity?: string;
+  city?: string;
   message?: string;
   website?: string; // honeypot
   elapsedMs?: number;
@@ -50,7 +53,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
-        message: "Too many enquiry requests from your network. Please try again in a few minutes or call +91 99674 35555.",
+        message: `Too many enquiry requests from your network. Please try again in a few minutes or call ${SITE_CONFIG.contact.phoneDisplay}.`,
       },
       { status: 429 }
     );
@@ -81,32 +84,34 @@ export async function POST(request: NextRequest) {
   }
 
   const fullName = (body.fullName || "").trim();
-  const companyName = (body.companyName || "").trim();
-  const phone = (body.phone || "").trim();
+  const businessName = (body.businessName || "").trim();
+  const mobile = (body.mobile || "").trim();
   const email = (body.email || "").trim();
-  const service = (body.service || "").trim();
-  const subject = (body.subject || "").trim();
+  const productCategory = (body.productCategory || "").trim();
+  const selectedProduct = (body.selectedProduct || "").trim();
+  const quantity = (body.quantity || "").trim();
+  const city = (body.city || "").trim();
   const message = (body.message || "").trim();
 
   const fieldErrors: Record<string, string> = {};
   if (fullName.length < 2 || fullName.length > 120) {
     fieldErrors.fullName = "Please enter your full name (2–120 characters).";
   }
-  const phoneDigits = phone.replace(/\D/g, "");
+  const phoneDigits = mobile.replace(/\D/g, "");
   if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    fieldErrors.phone = "Please provide a valid 10 to 15 digit phone number.";
+    fieldErrors.mobile = "Please provide a valid 10 to 15 digit mobile number.";
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
+  if (email.length > 0 && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160)) {
     fieldErrors.email = "Please provide a valid email address.";
   }
-  if (!service || service.length > 120) {
-    fieldErrors.service = "Please select a required service.";
+  if (!productCategory || productCategory.length > 140) {
+    fieldErrors.productCategory = "Please select a product category.";
   }
-  if (subject.length < 3 || subject.length > 180) {
-    fieldErrors.subject = "Please enter a brief subject (3–180 characters).";
+  if (quantity.length < 1 || quantity.length > 100) {
+    fieldErrors.quantity = "Please enter your estimated required quantity.";
   }
-  if (message.length < 10 || message.length > 4000) {
-    fieldErrors.message = "Please enter your requirement details (10–4000 characters).";
+  if (message.length < 8 || message.length > 4000) {
+    fieldErrors.message = "Please enter your requirement details (8–4000 characters).";
   }
 
   if (Object.keys(fieldErrors).length > 0) {
@@ -125,8 +130,10 @@ export async function POST(request: NextRequest) {
   const smtpSecure = process.env.SMTP_SECURE === "true";
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
-  const fromEmail = process.env.ENQUIRY_FROM_EMAIL?.trim() || smtpUser || "noreply@pragatient.in";
-  const toEmail = process.env.ENQUIRY_TO_EMAIL?.trim() || "pratik@pragatient.in";
+  const fromEmail =
+    process.env.ENQUIRY_FROM_EMAIL?.trim() || smtpUser || SITE_CONFIG.contact.email;
+  const toEmail =
+    process.env.ENQUIRY_TO_EMAIL?.trim() || SITE_CONFIG.contact.email;
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
 
   if (!smtpHost && !webhookUrl) {
@@ -134,8 +141,7 @@ export async function POST(request: NextRequest) {
       {
         ok: false,
         code: "EMAIL_NOT_CONFIGURED",
-        message:
-          "Automated email delivery credentials are not yet configured on this server. Please email pratik@pragatient.in or call +91 99674 35555 directly.",
+        message: `Automated email delivery is pending SMTP configuration. Please send your enquiry directly via WhatsApp, call ${SITE_CONFIG.contact.phoneDisplay}, or email ${SITE_CONFIG.contact.email}.`,
       },
       { status: 503 }
     );
@@ -151,28 +157,32 @@ export async function POST(request: NextRequest) {
       });
 
       const plainBody = [
-        "New Website Enquiry — Pragati Enterprise",
-        "----------------------------------------",
-        `Name: ${fullName}`,
-        `Company: ${companyName || "Not specified"}`,
-        `Phone: ${phone}`,
-        `Email: ${email}`,
-        `Service: ${service}`,
-        `Subject: ${subject}`,
+        "New Product / Bulk Order Enquiry — Pragati Enterprises (Kanpur)",
+        "------------------------------------------------------------------",
+        `Full Name: ${fullName}`,
+        `Business Name: ${businessName || "Not specified"}`,
+        `Mobile Number: ${mobile}`,
+        `Email: ${email || "Not provided"}`,
+        `Product Category: ${productCategory}`,
+        `Selected Product: ${selectedProduct || "General / Category Enquiry"}`,
+        `Required Quantity: ${quantity}`,
+        `City: ${city || "Not specified"}`,
         "",
-        "Message:",
+        "Requirement Details:",
         message,
       ].join("\n");
 
       const htmlBody = `
-        <h2>New Website Enquiry — Pragati Enterprise</h2>
+        <h2>New Product Enquiry — Pragati Enterprises (Kanpur)</h2>
         <table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;border-color:#e2e8f0;font-family:sans-serif;font-size:14px;">
           <tr><td><strong>Full Name</strong></td><td>${escapeHtml(fullName)}</td></tr>
-          <tr><td><strong>Company</strong></td><td>${escapeHtml(companyName || "Not specified")}</td></tr>
-          <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
-          <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
-          <tr><td><strong>Required Service</strong></td><td>${escapeHtml(service)}</td></tr>
-          <tr><td><strong>Subject</strong></td><td>${escapeHtml(subject)}</td></tr>
+          <tr><td><strong>Business Name</strong></td><td>${escapeHtml(businessName || "Not specified")}</td></tr>
+          <tr><td><strong>Mobile Number</strong></td><td>${escapeHtml(mobile)}</td></tr>
+          <tr><td><strong>Email</strong></td><td>${escapeHtml(email || "Not provided")}</td></tr>
+          <tr><td><strong>Product Category</strong></td><td>${escapeHtml(productCategory)}</td></tr>
+          <tr><td><strong>Selected Product</strong></td><td>${escapeHtml(selectedProduct || "General / Category Enquiry")}</td></tr>
+          <tr><td><strong>Required Quantity</strong></td><td>${escapeHtml(quantity)}</td></tr>
+          <tr><td><strong>City</strong></td><td>${escapeHtml(city || "Not specified")}</td></tr>
         </table>
         <h3 style="font-family:sans-serif;font-size:15px;">Requirement Details</h3>
         <p style="font-family:sans-serif;font-size:14px;white-space:pre-line;">${escapeHtml(message)}</p>
@@ -181,8 +191,8 @@ export async function POST(request: NextRequest) {
       await transporter.sendMail({
         from: fromEmail,
         to: toEmail,
-        replyTo: email,
-        subject: `[Pragati Enterprise Enquiry] ${subject}`,
+        replyTo: email || undefined,
+        subject: `[Pragati Enterprises Enquiry] ${selectedProduct || productCategory} (${quantity})`,
         text: plainBody,
         html: htmlBody,
       });
@@ -191,8 +201,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           ok: false,
-          message:
-            "Unable to dispatch email through the configured mail server. Please contact pratik@pragatient.in or +91 99674 35555 directly.",
+          message: `Unable to dispatch email through the configured mail server. Please contact ${SITE_CONFIG.contact.email} or ${SITE_CONFIG.contact.phoneDisplay} directly.`,
         },
         { status: 502 }
       );
@@ -205,14 +214,16 @@ export async function POST(request: NextRequest) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          source: "pragatient.in",
+          source: "pragati-enterprises-kanpur",
           submittedAt: new Date().toISOString(),
           fullName,
-          companyName,
-          phone,
+          businessName,
+          mobile,
           email,
-          service,
-          subject,
+          productCategory,
+          selectedProduct,
+          quantity,
+          city,
           message,
         }),
       });
@@ -225,8 +236,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             ok: false,
-            message:
-              "Enquiry webhook delivery failed. Please contact pratik@pragatient.in or +91 99674 35555 directly.",
+            message: `Enquiry webhook delivery failed. Please contact ${SITE_CONFIG.contact.email} or ${SITE_CONFIG.contact.phoneDisplay} directly.`,
           },
           { status: 502 }
         );
@@ -237,7 +247,7 @@ export async function POST(request: NextRequest) {
   return NextResponse.json(
     {
       ok: true,
-      message: "Thank you. Your enquiry has been sent to Pragati Enterprise.",
+      message: "Thank you. Your enquiry has been sent to Pragati Enterprises.",
     },
     { status: 200 }
   );

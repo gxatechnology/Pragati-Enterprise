@@ -36,33 +36,88 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/inventory-control/",
-        destination: "/pos-machine-inventory-software/",
+        source: "/products/bopp-packaging-tape/",
+        destination: "/products/brown-packing-tape/",
         permanent: true,
       },
       {
-        source: "/nas-setup/",
-        destination: "/nas-network-attached-storage/",
+        source: "/products/golden-octagonal-fan-box/",
+        destination: "/products/octagonal-ceiling-fan-box/",
         permanent: true,
       },
       {
-        source: "/cctv/",
-        destination: "/cctv-wired-wireless/",
+        source: "/products/golden-fan-box-support-rod/",
+        destination: "/products/heavy-duty-fan-box-support-rod/",
         permanent: true,
       },
       {
-        source: "/epabx/",
-        destination: "/epabx-intercom-system/",
+        source: "/products/black-metal-fan-box/",
+        destination: "/products/pvc-fan-box/",
         permanent: true,
       },
       {
-        source: "/wifi-setup/",
-        destination: "/wi-fi-set-up/",
+        source: "/products/golden-ceiling-fan-box/",
+        destination: "/products/concealed-ceiling-fan-box/",
         permanent: true,
       },
       {
-        source: "/wi-fi-setup/",
-        destination: "/wi-fi-set-up/",
+        source: "/products/round-golden-ceiling-fan-box/",
+        destination: "/products/mild-steel-katora-fan-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/black-octagonal-fan-box/",
+        destination: "/products/powder-coated-fan-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/silver-metal-junction-boxes/",
+        destination: "/products/gi-junction-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/golden-round-concealed-box/",
+        destination: "/products/zinc-concealed-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/golden-concealed-boxes-bulk/",
+        destination: "/products/zinc-concealed-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/metal-modular-switch-box/",
+        destination: "/products/ms-modular-electrical-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/white-pvc-junction-boxes/",
+        destination: "/products/pvc-concealed-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/silver-metal-conduit-box/",
+        destination: "/products/metal-conduit-junction-ring/",
+        permanent: true,
+      },
+      {
+        source: "/products/multicolor-pvc-junction-boxes/",
+        destination: "/products/pvc-ceiling-junction-boxes/",
+        permanent: true,
+      },
+      {
+        source: "/products/white-round-junction-box-covers/",
+        destination: "/products/white-pvc-surface-junction-boxes/",
+        permanent: true,
+      },
+      {
+        source: "/products/black-round-electrical-cover/",
+        destination: "/products/black-pvc-junction-box/",
+        permanent: true,
+      },
+      {
+        source: "/products/golden-metal-junction-box/",
+        destination: "/products/metal-concealed-box/",
         permanent: true,
       },
     ];

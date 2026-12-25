@@ -4,15 +4,14 @@ import { SITE_CONFIG } from "@/data/site";
 export function isIndexingAllowed(): boolean {
   const allowEnv = process.env.NEXT_PUBLIC_ALLOW_INDEXING;
   const vercelEnv = process.env.VERCEL_ENV;
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
 
   if (allowEnv === "false") return false;
   if (vercelEnv === "preview") return false;
   if (process.env.VERCEL === "1" && allowEnv !== "true") return false;
-  if (allowEnv === "true") return true;
 
-  // Default: allow indexing only when canonical host is pragatient.in and not on preview Vercel
-  return siteUrl.includes("pragatient.in");
+  // Require explicit opt-in and non-localhost verified URL before enabling search indexing
+  return allowEnv === "true" && Boolean(siteUrl) && !siteUrl.includes("localhost");
 }
 
 export function getCanonicalUrl(path: string): string {
@@ -26,15 +25,16 @@ export function buildPageMetadata({
   title,
   description,
   path,
-  ogImage = "/assets/banners/surveillance-systems-banner.webp",
+  ogImage = SITE_CONFIG.ogImage,
 }: {
   title: string;
   description: string;
   path: string;
-  ogImage?: string;
+  ogImage?: string | null;
 }): Metadata {
   const canonical = getCanonicalUrl(path);
   const indexable = isIndexingAllowed();
+  const resolvedOg = ogImage || SITE_CONFIG.ogImage;
 
   return {
     title,
@@ -66,7 +66,7 @@ export function buildPageMetadata({
       description,
       images: [
         {
-          url: `${SITE_CONFIG.url}${ogImage}`,
+          url: `${SITE_CONFIG.url}${resolvedOg}`,
           alt: title,
         },
       ],
@@ -75,7 +75,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_CONFIG.url}${ogImage}`],
+      images: [`${SITE_CONFIG.url}${resolvedOg}`],
     },
   };
 }
@@ -83,17 +83,24 @@ export function buildPageMetadata({
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "HardwareStore",
     name: SITE_CONFIG.name,
+    legalName: SITE_CONFIG.name,
     url: `${SITE_CONFIG.url}/`,
-    logo: `${SITE_CONFIG.url}/assets/logo/pragati-enterprise-logo.webp`,
-    image: `${SITE_CONFIG.url}/assets/banners/surveillance-systems-banner.webp`,
+    logo: `${SITE_CONFIG.url}${SITE_CONFIG.logoPngPath}`,
+    image: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
     description: SITE_CONFIG.description,
     telephone: `+91-${SITE_CONFIG.contact.phoneRaw}`,
     email: SITE_CONFIG.contact.email,
-    founder: {
-      "@type": "Person",
-      name: SITE_CONFIG.founder.name,
+    hasMap: SITE_CONFIG.contact.googleMapsUrl,
+    taxID: SITE_CONFIG.contact.gstin,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "Sales & Bulk Enquiries",
+      name: SITE_CONFIG.contact.contactPerson,
+      telephone: `+91-${SITE_CONFIG.contact.phoneRaw}`,
+      email: SITE_CONFIG.contact.email,
+      areaServed: "IN",
     },
     address: {
       "@type": "PostalAddress",
@@ -104,8 +111,8 @@ export function buildOrganizationJsonLd() {
       addressCountry: "IN",
     },
     areaServed: {
-      "@type": "City",
-      name: "Mumbai",
+      "@type": "State",
+      name: "Uttar Pradesh",
     },
   };
 }
@@ -123,29 +130,24 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function buildServiceJsonLd(service: {
-  title: string;
+export function buildProductJsonLd(product: {
+  name: string;
   description: string;
   path: string;
-  image: string;
+  image: string | null;
+  categoryName: string;
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.description,
-    url: getCanonicalUrl(service.path),
-    image: `${SITE_CONFIG.url}${service.image}`,
-    provider: {
-      "@type": "LocalBusiness",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    category: product.categoryName,
+    url: getCanonicalUrl(product.path),
+    image: product.image ? `${SITE_CONFIG.url}${product.image}` : `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+    brand: {
+      "@type": "Brand",
       name: SITE_CONFIG.name,
-      url: `${SITE_CONFIG.url}/`,
-      telephone: `+91-${SITE_CONFIG.contact.phoneRaw}`,
-      email: SITE_CONFIG.contact.email,
-    },
-    areaServed: {
-      "@type": "City",
-      name: "Mumbai",
     },
   };
 }

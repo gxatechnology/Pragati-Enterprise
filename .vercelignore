@@ -1,7 +1,18 @@
+# Exclude local build artifacts, dependencies & credentials
 node_modules
 .next
 out
 .env
-.env*.local
+.env.*
+!.env.example
+.vercel
 *.tsbuildinfo
 npm-debug.log*
+
+# Keep internal audit reports, flagged images, backups & helper scripts out of deployment
+assets-review
+*_REPORT.md
+COMPANY_IDENTITY_VERIFICATION.md
+*.py
+*.log
+*.tmp
