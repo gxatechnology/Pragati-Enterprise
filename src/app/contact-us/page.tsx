@@ -22,6 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Contact Siddhartha Jain at Pragati Enterprises, New Popular Dharm Kanta, I-13, Ispat Nagar, Saraimita, Kanpur, Uttar Pradesh – 208020. Call +91 80906 88880 or enquire on WhatsApp.",
   path: "/contact-us/",
+  ogImage: "/assets/og/contact-og-v36.jpg",
 });
 
 export default function ContactUsPage() {

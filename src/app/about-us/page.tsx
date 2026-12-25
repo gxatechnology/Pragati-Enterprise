@@ -23,6 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Pragati Enterprises is a Kanpur-based manufacturer, trader and supplier of ceiling fan boxes, concealed boxes, modular electrical boxes, junction boxes, PVC fittings and packaging tapes under the leadership of Mr. Siddhartha Jain.",
   path: "/about-us/",
+  ogImage: "/assets/og/about-og-v36.jpg",
 });
 
 const WHY_CHOOSE_POINTS = [

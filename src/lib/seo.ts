@@ -35,6 +35,8 @@ export function buildPageMetadata({
   const canonical = getCanonicalUrl(path);
   const indexable = isIndexingAllowed();
   const resolvedOg = ogImage || SITE_CONFIG.ogImage;
+  const absoluteOgUrl = `${SITE_CONFIG.url}${resolvedOg}`;
+  const secureOgUrl = absoluteOgUrl.replace(/^http:\/\//i, "https://");
 
   return {
     title,
@@ -66,7 +68,11 @@ export function buildPageMetadata({
       description,
       images: [
         {
-          url: `${SITE_CONFIG.url}${resolvedOg}`,
+          url: absoluteOgUrl,
+          secureUrl: secureOgUrl,
+          width: 1200,
+          height: 630,
+          type: resolvedOg.endsWith(".png") ? "image/png" : "image/jpeg",
           alt: title,
         },
       ],
@@ -75,7 +81,12 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_CONFIG.url}${resolvedOg}`],
+      images: [
+        {
+          url: absoluteOgUrl,
+          alt: title,
+        },
+      ],
     },
   };
 }

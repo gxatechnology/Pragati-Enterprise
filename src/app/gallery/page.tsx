@@ -13,6 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Watch muted original client product demonstration videos and browse verified product photography of ceiling fan boxes, concealed boxes, junction boxes, modular boxes, PVC fittings, and covers.",
   path: "/gallery/",
+  ogImage: "/assets/og/gallery-og-v36.jpg",
 });
 
 export default function GalleryPage() {

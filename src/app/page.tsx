@@ -30,6 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Pragati Enterprises in Kanpur manufactures and supplies ceiling fan boxes, metal concealed Cunsheild boxes, GI/MS modular switch boxes, junction boxes, PVC fittings, conduit bends, wrapping film rolls, and BOPP packing tapes.",
   path: "/",
+  ogImage: "/assets/og/home-og-v36.jpg",
 });
 
 export default function HomePage() {

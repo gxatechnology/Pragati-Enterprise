@@ -7,10 +7,25 @@ export default function robots(): MetadataRoute.Robots {
 
   if (!indexable) {
     return {
-      rules: {
-        userAgent: "*",
-        disallow: "/",
-      },
+      rules: [
+        {
+          userAgent: [
+            "WhatsApp",
+            "facebookexternalhit",
+            "Facebot",
+            "Twitterbot",
+            "LinkedInBot",
+            "Slackbot",
+            "TelegramBot",
+          ],
+          allow: "/",
+        },
+        {
+          userAgent: "*",
+          allow: "/assets/og/",
+          disallow: "/",
+        },
+      ],
     };
   }
 

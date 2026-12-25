@@ -13,6 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Browse ceiling fan boxes, metal concealed boxes, junction boxes, modular switch boxes, PVC electrical boxes, conduit bends, box covers, wrapping film rolls, and packing tapes from Pragati Enterprises in Kanpur.",
   path: "/products/",
+  ogImage: "/assets/og/catalogue-og-v36.jpg",
 });
 
 export default function ProductsPage() {

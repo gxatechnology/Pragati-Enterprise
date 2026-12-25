@@ -7,10 +7,14 @@ export const SITE_CONFIG = {
   logoPath: "/assets/logo/pragati-enterprises-logo.webp",
   logoPngPath: "/assets/logo/pragati-enterprises-logo.png",
   originalLogoBackupPath: "assets-review/originals/Logo.jpg",
-  ogImage: "/assets/logo/pragati-enterprises-og.png",
+  ogImage: "/assets/og/home-og-v36.jpg",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-    "http://localhost:3000",
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://pragati-enterprise-flax.vercel.app"),
   contact: {
     contactPerson: "Siddhartha Jain",
     gstin: "09BHSPG9446C1ZY",

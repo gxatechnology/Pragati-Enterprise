@@ -54,7 +54,7 @@ export async function generateMetadata({
     title: product.seoTitle,
     description: product.seoDescription,
     path: `/products/${product.slug}/`,
-    ogImage: product.mainImage,
+    ogImage: `/assets/og/products/${product.slug}-v36.jpg`,
   });
 }
 
